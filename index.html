@@ -1,160 +1,88 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#120f14"><meta name="description" content="Антонио Вивальди — живая композиция. Короткое путешествие из Венеции сквозь музыку, времена года и возвращение к слушателям.">
-<title>Vivaldi — живая композиция</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Unbounded:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=26"><link rel="stylesheet" href="edition.css">
-<script type="module" src="script.js?v=21"></script>
-</head>
-<body>
-<a class="skip" href="#origins">К истории</a>
-<a class="monogram" href="#prologue" aria-label="В начало">A·V</a>
-<button class="sound" type="button" aria-label="Включить музыкальное сопровождение" aria-pressed="false"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 11h5l6-5v16l-6-5H4z"/><path class="wave" d="M18 10q5 4 0 8m3-11q8 7 0 14"/><path class="mute" d="m18 11 6 6m0-6-6 6"/></svg><span>ЗВУК</span></button>
-<div class="now-playing" aria-hidden="true"><span></span></div>
-<div class="sound-hint">Нажми — и музыка<br>начнётся сразу</div>
-<div class="journey" aria-hidden="true"><i></i></div>
-<svg class="life-thread" aria-hidden="true" viewBox="0 0 600 600" preserveAspectRatio="none">
- <path pathLength="1"/><circle r="4"/>
-</svg>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Антонио Вивальди · Партитура жизни</title>
+<meta name="theme-color" content="#f5ecd9">
+<link rel="stylesheet" href="folio.css">
+<script defer src="folio.js"></script>
+</head><body>
+<header><a href="#prologue" class="mark" aria-label="В начало">A<i>V</i></a><span id="current">Пролог</span>
+<button id="sound" aria-pressed="false"><b aria-hidden="true">♬</b> <span>Звук выкл.</span></button>
+<button id="open" aria-haspopup="dialog">Главы　☰</button><div id="progress"></div></header>
+<dialog aria-label="Оглавление"><form method="dialog"><button>Закрыть　×</button></form><nav><a href="#prologue"><small>1678–1741</small>Пролог</a>
+<a href="#origins"><small>1678</small>Скрипка в доме Вивальди</a>
+<a href="#venice"><small>1703</small>Венеция и Pietà</a>
+<a href="#concert"><small>RV 522</small>Солист и оркестр</a>
+<a href="#career"><small>1711</small>Европейское признание</a>
+<a href="#opera"><small>1713</small>Оперный дебют</a>
+<a href="#year"><small>1725</small>Времена года</a>
+<a href="#anna"><small>1726</small>Анна Жиро</a>
+<a href="#legacy"><small>1735</small>Оперы и концерты</a>
+<a href="#ferrara"><small>1737–1739</small>Феррара</a>
+<a href="#return"><small>1741</small>Последние годы</a>
+<a href="#rediscovery"><small>1926</small>Возвращение музыки</a>
+<a href="#epilogue"><small>Сегодня</small>Наследие</a>
+</nav></dialog>
 <main>
-<section class="episode prologue" id="prologue" data-episode="prologue" aria-labelledby="prologue-title">
- <div class="stage">
-  <div class="art hero-art" aria-hidden="true"><div class="hero-halo"></div><img class="hero-portrait" src="assets/portrait.webp" alt="" fetchpriority="high"><div class="hero-slit"></div><svg class="string hero-string" viewBox="0 0 400 800" preserveAspectRatio="none"><path d="M-40 690 Q 190 390 450 80"/></svg></div>
-  <div class="hero-eyebrow"><span>Одна струна длиною в жизнь</span><span>ВЕНЕЦИЯ → ВЕСЬ МИР</span></div>
-  <h1 id="prologue-title" aria-label="Антонио Вивальди"><span>Антонио</span><em>Vivaldi</em></h1>
-  <div class="hero-foot"><p class="dates">1678 <i>—</i> 1741</p><div><p class="hero-role">Скрипач. Композитор. Священник.</p><p>Он заставил оркестр изображать грозу, ветер и пение птиц.</p><p>И это лишь небольшая часть его музыки.</p></div></div>
-  <a class="scroll-cue" href="#origins">Проведи вниз <span>↓</span></a>
- </div>
+<section id="prologue" data-title="Пролог" data-song="follia">
+<div class="plate"><img alt="Гравированный портрет Антонио Вивальди" src="assets/portrait.webp" fetchpriority="high"></div>
+<svg class="staff" aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M-20 240 C300 40 680 390 1020 15"/><path d="M-20 250 C300 50 680 376 1020 25"/><path d="M-20 260 C300 60 680 362 1020 35"/><path d="M-20 270 C300 70 680 348 1020 45"/><path d="M-20 280 C300 80 680 334 1020 55"/></svg>
+<div class="title"><small>Венеция　 /　 1678 — 1741</small>
+<h1 aria-label="Антонио Вивальди"><span>Антонио</span>Vivaldi</h1>
+<p>Скрипач. Композитор. Священник.</p></div>
+<a class="begin" href="#origins">Начать историю　↓</a>
+<span class="folio">Партитура жизни　 /　 XII глав</span>
 </section>
-<section class="episode origins" id="origins" data-episode="origins" aria-labelledby="origins-title">
- <div class="stage">
-  <div class="art lesson-art" aria-hidden="true"><img class="lesson-city" src="assets/venice.webp" alt=""><div class="lesson-instruments"><img class="lesson-master" src="assets/violin-cutout.webp" alt=""><img class="lesson-pupil" src="assets/violin-cutout.webp" alt=""></div><svg class="lesson-strings" viewBox="0 0 400 800" preserveAspectRatio="none"><path d="M-30 190C150 30 130 440 430 240M-30 207C150 47 130 457 430 257"/></svg><span class="lesson-place">Venezia</span><div class="family-script"><span>GIOVANNI BATTISTA</span><i>скрипка</i><span>CAMILLA</span><i>дом</i><span>ANTONIO</span></div></div>
-  <span class="episode-label">I / РАННИЕ ГОДЫ · 1678</span>
-  <div class="copy origins-copy"><h2 id="origins-title">Скрипка<br><em>в доме Вивальди</em></h2><p>Антонио родился в Венеции у Камиллы Каликкьо и Джованни Баттисты Вивальди. В многочисленной семье музыка была частью повседневной жизни.</p><p>Отец работал цирюльником и играл на скрипке в оркестре собора Сан-Марко. Именно у него Антонио, по всей вероятности, получил первые уроки, прежде чем сам прославился как скрипач.</p><p>Сестра Чечилия позже вышла замуж за переписчика его нот Джованни Антонио Мауро. Семейная история продолжилась и в рукописях композитора.</p></div>
-  
- </div>
+<div class="intro">Он заставил оркестр изображать <em>грозу, ветер и пение птиц.</em><p>И это лишь небольшая часть его музыки.</p></div>
+<section id="origins" data-song="follia" data-title="Скрипка в доме Вивальди" class="chapter  ">
+ <figure aria-hidden="true"><img alt="" loading="lazy" src="assets/violin-cutout.webp"><svg class="staff" aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M-20 240 C300 40 680 390 1020 15"/><path d="M-20 250 C300 50 680 376 1020 25"/><path d="M-20 260 C300 60 680 362 1020 35"/><path d="M-20 270 C300 70 680 348 1020 45"/><path d="M-20 280 C300 80 680 334 1020 55"/></svg></figure>
+ <div class="essay"><small>I / РАННИЕ ГОДЫ · 1678</small><h2 id="origins-title">Скрипка<br><em>в доме Вивальди</em></h2><p>Антонио родился в Венеции у Камиллы Каликкьо и Джованни Баттисты Вивальди. В многочисленной семье музыка была частью повседневной жизни.</p><p>Отец работал цирюльником и играл на скрипке в оркестре собора Сан-Марко. Именно у него Антонио, по всей вероятности, получил первые уроки, прежде чем сам прославился как скрипач.</p><p>Сестра Чечилия позже вышла замуж за переписчика его нот Джованни Антонио Мауро. Семейная история продолжилась и в рукописях композитора.</p></div>
 </section>
-<section class="episode venice" id="venice" data-episode="venice" aria-labelledby="venice-title">
- <div class="stage">
-  <div class="art city-art" aria-hidden="true"><img class="city-image" src="assets/venice.webp" alt="" loading="eager"><div class="city-reflection"></div><svg class="city-portal" viewBox="0 0 400 800" preserveAspectRatio="none"><path class="arch" d="M-30 800V210 Q200-95 430 210V800M15 800V225Q200-35 385 225V800"/><path class="city-staves" d="M-20 200Q200 120 430 200 M-20 215Q200 135 430 215 M-20 230Q200 150 430 230 M-20 245Q200 165 430 245 M-20 260Q200 180 430 260"/></svg><div class="city-date">1703</div></div>
-  <span class="episode-label">II / ВЕНЕЦИЯ И PIETÀ · 1703</span>
-  <div class="pieta-gallery art" aria-hidden="true"><img src="assets/pieta-interior.webp" alt="" loading="lazy"></div>
-  <div class="copy city-copy"><div class="city-beat priest"><h2 id="venice-title">Священник<br><em>со скрипкой</em></h2><p>Венеция, 1703 год.</p><p>В 25 лет Вивальди принимает священный сан. Из-за рыжих волос его прозовут <em>Il Prete Rosso</em>, «Красный священник».</p><p>Но главным делом его жизни станет музыка.</p></div><div class="city-beat pieta"><h2>Оркестр,<br>который удивлял<br><em>Венецию</em></h2><p>Pietà была благотворительным приютом. Её воспитанницы выступали в известном оркестре и хоре.</p><p>С 1703 года Вивальди преподавал здесь скрипку и писал музыку для воспитанниц. Ученицы становились первыми исполнительницами новых сочинений.</p></div></div>
-  <span class="scene-note">ЦЕРКОВЬ DELLA PIETÀ · ВЕНЕЦИЯ</span>
- </div>
+<section id="venice" data-song="follia" data-title="Венеция и Pietà" class="chapter flip ink">
+ <figure aria-hidden="true"><img alt="" loading="lazy" src="assets/venice.webp"><img alt="" loading="lazy" src="assets/pieta-interior.webp"><svg class="staff" aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M-20 240 C300 40 680 390 1020 15"/><path d="M-20 250 C300 50 680 376 1020 25"/><path d="M-20 260 C300 60 680 362 1020 35"/><path d="M-20 270 C300 70 680 348 1020 45"/><path d="M-20 280 C300 80 680 334 1020 55"/></svg></figure>
+ <div class="essay"><small>II / ВЕНЕЦИЯ И PIETÀ · 1703</small><div class="city-beat priest"><h2 id="venice-title">Священник<br><em>со скрипкой</em></h2><p>Венеция, 1703 год.</p><p>В 25 лет Вивальди принимает священный сан. Из-за рыжих волос его прозовут <em>Il Prete Rosso</em>, «Красный священник».</p><p>Но главным делом его жизни станет музыка.</p></div><div class="city-beat pieta"><h2>Оркестр,<br>который удивлял<br><em>Венецию</em></h2><p>Pietà была благотворительным приютом. Её воспитанницы выступали в известном оркестре и хоре.</p><p>С 1703 года Вивальди преподавал здесь скрипку и писал музыку для воспитанниц. Ученицы становились первыми исполнительницами новых сочинений.</p></div></div>
 </section>
-<section class="episode concert" id="concert" data-episode="concert" aria-labelledby="concert-title">
- <div class="stage">
-  <div class="art concert-art" aria-hidden="true"><div class="concert-orbit"></div><img class="solo-violin" src="assets/violin-cutout.webp" alt="" loading="eager"><div class="orchestra"><i></i><i></i><i></i><i></i><i></i></div><svg class="dialogue" viewBox="0 0 400 800" preserveAspectRatio="none"><path class="solo-line" d="M-40 270 C100 270 110 80 190 270 S300 450 450 270"/><path class="tutti-line" d="M-40 310 C100 310 110 500 190 310 S300 130 450 310"/><path class="tutti-line echo" d="M-40 330 C100 330 110 520 190 330 S300 150 450 330"/></svg></div>
-  <span class="episode-label">III / СОЛИСТ И ОРКЕСТР</span><div class="musical-roles" aria-hidden="true"><span>solo</span><span>tutti</span></div>
-  <div class="copy concert-copy"><h2 id="concert-title">Один<br><em>против всех</em></h2><p>Сначала звучит солист.<br>Затем вступает оркестр.</p><p>Они подхватывают, повторяют и изменяют музыкальные темы.</p><p>Вивальди превратил этот диалог в один из самых узнаваемых приёмов барочного концерта.</p></div>
-  <span class="scene-note">КОНЦЕРТ ДЛЯ ДВУХ СКРИПОК · RV 522</span>
- </div>
+<section id="concert" data-song="concerto-522" data-title="Солист и оркестр" class="chapter  ">
+ <figure aria-hidden="true"><img alt="" loading="lazy" src="assets/violin-cutout.webp"><img alt="" loading="lazy" src="assets/violin-cutout.webp"><img alt="" loading="lazy" src="assets/violin-cutout.webp"><img alt="" loading="lazy" src="assets/violin-cutout.webp"><img alt="" loading="lazy" src="assets/violin-cutout.webp"><svg class="staff" aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M-20 240 C300 40 680 390 1020 15"/><path d="M-20 250 C300 50 680 376 1020 25"/><path d="M-20 260 C300 60 680 362 1020 35"/><path d="M-20 270 C300 70 680 348 1020 45"/><path d="M-20 280 C300 80 680 334 1020 55"/></svg></figure>
+ <div class="essay"><small>III / СОЛИСТ И ОРКЕСТР</small><h2 id="concert-title">Один<br><em>против всех</em></h2><p>Сначала звучит солист.<br>Затем вступает оркестр.</p><p>Они подхватывают, повторяют и изменяют музыкальные темы.</p><p>Вивальди превратил этот диалог в один из самых узнаваемых приёмов барочного концерта.</p></div>
 </section>
-<section class="episode career" id="career" data-episode="career" aria-labelledby="career-title">
- <div class="stage">
-  <div class="art printing-art" aria-hidden="true"><div class="printing-glow"></div><div class="printing-press"><i class="printing-leaf"></i><i class="printing-leaf"></i><i class="printing-leaf"></i></div><svg class="publishing-path" viewBox="0 0 400 800" preserveAspectRatio="none"><path d="M-40 250C150 60 220 420 440 170"/></svg><span class="print-city">Amsterdam</span><span class="print-year">1711</span></div>
-  <span class="episode-label">IV / ЕВРОПЕЙСКОЕ ПРИЗНАНИЕ · 1711</span>
-  <div class="copy career-copy"><h2 id="career-title">Музыку<br><em>узнаёт Европа</em></h2><p>В 1711 году в Амстердаме выходит <em>L’estro armonico</em> — двенадцать инструментальных концертов. Издание разносит имя Вивальди далеко за пределы Венеции.</p><p>Иоганн Себастьян Бах переложит несколько концертов для клавишных. А сам Вивальди вскоре выйдет за пределы концертного зала — в театр.</p></div>
-  
- </div>
+<section id="career" data-song="concerto-522" data-title="Европейское признание" class="chapter flip ">
+ <figure aria-hidden="true"><img alt="" loading="lazy" src="assets/score.webp"><svg class="staff" aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M-20 240 C300 40 680 390 1020 15"/><path d="M-20 250 C300 50 680 376 1020 25"/><path d="M-20 260 C300 60 680 362 1020 35"/><path d="M-20 270 C300 70 680 348 1020 45"/><path d="M-20 280 C300 80 680 334 1020 55"/></svg></figure>
+ <div class="essay"><small>IV / ЕВРОПЕЙСКОЕ ПРИЗНАНИЕ · 1711</small><h2 id="career-title">Музыку<br><em>узнаёт Европа</em></h2><p>В 1711 году в Амстердаме выходит <em>L’estro armonico</em> — двенадцать инструментальных концертов. Издание разносит имя Вивальди далеко за пределы Венеции.</p><p>Иоганн Себастьян Бах переложит несколько концертов для клавишных. А сам Вивальди вскоре выйдет за пределы концертного зала — в театр.</p></div>
 </section>
-<section class="episode opera" id="opera" data-episode="opera" aria-labelledby="opera-title">
- <div class="stage">
-  <div class="art opera-art" aria-hidden="true"><img class="opera-theatre" src="assets/ottone-libretto.webp" alt="" loading="lazy"><div class="opera-beam"></div><div class="opera-score"><img src="assets/score.webp" alt=""></div><span class="opera-year">1713</span><div class="opera-curtain left"></div><div class="opera-curtain right"></div></div>
-  <span class="episode-label">V / ОПЕРНЫЙ ДЕБЮТ · 1713</span>
-  <div class="copy opera-copy"><h2 id="opera-title">Поднять<br><em>занавес</em></h2><p>В мае 1713 года в Виченце звучит <em>Ottone in villa</em> — первая опера Вивальди. Успех открывает ему другой мир: голоса, роли и живую сцену.</p><p>В том же году он вместе с отцом берётся за музыкальные и финансовые дела венецианского театра Сант-Анджело. Теперь Вивальди не только сочиняет: он участвует в выборе и подготовке спектаклей.</p><p>Театр становится для него профессией на десятилетия — и местом новых творческих союзов.</p></div>
-  <span class="scene-note">OTTONE IN VILLA · ЛИБРЕТТО, 1713</span>
- </div>
+<section id="opera" data-song="concerto-522" data-title="Оперный дебют" class="chapter  ink">
+ <figure aria-hidden="true"><img alt="" loading="lazy" src="assets/ottone-libretto.webp"><svg class="staff" aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M-20 240 C300 40 680 390 1020 15"/><path d="M-20 250 C300 50 680 376 1020 25"/><path d="M-20 260 C300 60 680 362 1020 35"/><path d="M-20 270 C300 70 680 348 1020 45"/><path d="M-20 280 C300 80 680 334 1020 55"/></svg></figure>
+ <div class="essay"><small>V / ОПЕРНЫЙ ДЕБЮТ · 1713</small><h2 id="opera-title">Поднять<br><em>занавес</em></h2><p>В мае 1713 года в Виченце звучит <em>Ottone in villa</em> — первая опера Вивальди. Успех открывает ему другой мир: голоса, роли и живую сцену.</p><p>В том же году он вместе с отцом берётся за музыкальные и финансовые дела венецианского театра Сант-Анджело. Теперь Вивальди не только сочиняет: он участвует в выборе и подготовке спектаклей.</p><p>Театр становится для него профессией на десятилетия — и местом новых творческих союзов.</p></div>
 </section>
-<section class="episode seasons" id="year" data-episode="seasons" aria-label="Четыре времени года">
- <div class="stage" data-season="spring">
-  <div class="art seasons-art" aria-hidden="true">
-   <div class="season-world season-spring"><img fetchpriority="low" src="assets/season-spring.webp" alt="" decoding="async"><i class="morning-light"></i><i class="distant-haze"></i></div>
-   <div class="season-world season-summer"><img loading="lazy" src="assets/season-summer.webp" alt="" decoding="async"><i class="heat-haze"></i><i class="storm-cloud cloud-a"></i><i class="storm-cloud cloud-b"></i><i class="storm-flash"></i></div>
-   <div class="season-world season-autumn"><img loading="lazy" src="assets/season-autumn.webp" alt="" decoding="async"><i class="harvest-light"></i><i class="harvest-current"></i></div>
-   <div class="season-world season-winter"><img loading="lazy" src="assets/season-winter.webp" alt="" decoding="async"><i class="winter-light"></i><i class="winter-trace"></i></div>
-   <svg class="nature-ornaments" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet"><g class="spring-bough"><path d="M0 392 Q180 340 340 124 M126 353 Q82 290 86 211 M205 294 Q260 270 290 213 M291 186 Q238 166 223 113"/><path d="M86 211 q-38 13-49-17 q29-23 49 17 M205 294 q29-37 62-22 q-10 37-62 22 M290 213 q12-44 48-42 q3 39-48 42 M223 113 q-33 8-42-22 q32-15 42 22"/></g><g class="autumn-leaves"><path d="M490 104 q55-27 70 12 q-27 26-70-12 M700 179 q38-45 69-18 q-9 36-69 18 M618 323 q48-22 62 14 q-30 28-62-14 M796 370 q34-39 60-13 q-10 30-60 13"/><path d="M490 104 l55 15 M700 179 l55-15 M618 323 l50 15 M796 370 l45-14"/></g><g class="frost-etch"><path d="M860 90 L735 150 688 83 M735 150 L779 194 M0 100 L126 164 172 91 M126 164 L81 206 M900 414 L760 342 699 410 M760 342 L791 275 M0 474 L122 402 181 463 M122 402 L80 345"/></g></svg>
-   <div class="living-score"><div class="score-manuscript"></div><svg class="score-svg" viewBox="0 0 900 480" preserveAspectRatio="xMidYMid meet"><g class="staff-lines"><path d="M-30 154 C160 96 300 132 460 171 S735 222 930 130"/><path d="M-30 183 C160 125 300 161 460 200 S735 251 930 159"/><path d="M-30 212 C160 154 300 190 460 229 S735 280 930 188"/><path d="M-30 241 C160 183 300 219 460 258 S735 309 930 217"/><path d="M-30 270 C160 212 300 248 460 287 S735 338 930 246"/></g><g class="score-notes"><g transform="translate(153 163)"><ellipse rx="14" ry="9" transform="rotate(-25)"/><path d="M12 -3 V-88 q37 7 55 2 v45"/></g><g transform="translate(303 213)"><ellipse rx="14" ry="9" transform="rotate(-25)"/><path d="M12 -3 V-91"/></g><g transform="translate(455 229)"><ellipse rx="14" ry="9" transform="rotate(-25)"/><path d="M12 -3 V-82 q26 11 50 2"/></g><g transform="translate(620 274)"><ellipse rx="14" ry="9" transform="rotate(-25)"/><path d="M12 -3 V-96"/></g><g transform="translate(776 233)"><ellipse rx="14" ry="9" transform="rotate(-25)"/><path d="M12 -3 V-93 q33 8 56 -3"/></g></g><path class="score-flourish" d="M110 333 C260 290 302 370 425 347 S604 303 756 361"/></svg></div>
-   <canvas class="weather"></canvas>
-  </div>
-  <span class="episode-label">VI / КОГДА МУЗЫКА СТАЛА ПОГОДОЙ · 1725</span>
-  <p class="cycle-intro">Четыре скрипичных концерта: пение птиц, гроза, осенний праздник и зимний ветер.</p><div class="season-count" aria-hidden="true"><span>01</span> / 04</div>
-  <div class="season-panels">
-   <article class="season-panel is-active" data-season="spring" aria-labelledby="spring-title"><span class="season-name">LA PRIMAVERA · RV 269</span><h2 id="spring-title">Весна</h2><p class="season-poem">Птицы<br><em>встречают весну</em></p><p class="season-copy">Скрипки изображают птичьи голоса, журчание ручья и внезапную грозу.</p><span class="movement">I. ALLEGRO</span></article>
-   <article class="season-panel" data-season="summer" aria-labelledby="summer-title"><span class="season-name">L’ESTATE · RV 315</span><h2 id="summer-title">Лето</h2><p class="season-poem">Гроза<br><em>приближается</em></p><p class="season-copy">Зной, тревожное ожидание, ветер и буря.</p><span class="movement">I. ALLEGRO NON MOLTO</span></article>
-   <article class="season-panel" data-season="autumn" aria-labelledby="autumn-title"><span class="season-name">L’AUTUNNO · RV 293</span><h2 id="autumn-title">Осень</h2><p class="season-poem">Время<br><em>праздновать</em></p><p class="season-copy">Крестьяне танцуют после сбора урожая. Музыка постепенно сменяет праздничный характер на более спокойный.</p><span class="movement">I. ALLEGRO</span></article>
-   <article class="season-panel" data-season="winter" aria-labelledby="winter-title"><span class="season-name">L’INVERNO · RV 297</span><h2 id="winter-title">Зима</h2><p class="season-poem">Холод<br><em>слышен</em></p><p class="season-copy">Дрожь от мороза, порывы ветра, скользкие шаги по льду.</p><span class="movement">I. ALLEGRO NON MOLTO</span></article>
-  </div>
-  <div class="season-progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
- </div>
+<section id="year"><div class="overture"><small>VI / КОГДА МУЗЫКА СТАЛА ПОГОДОЙ · 1725</small><h2>Времена <em>года</em></h2><p>Четыре скрипичных концерта: пение птиц, гроза, осенний праздник и зимний ветер.</p><div class="seasons"><a href="#spring">Весна</a><a href="#summer">Лето</a><a href="#autumn">Осень</a><a href="#winter">Зима</a></div></div><article class="season" id="spring" data-song="spring" data-title="Весна"><img alt="" loading="lazy" src="assets/season-spring.webp"><div><small>01 / 04</small><span class="season-name">LA PRIMAVERA · RV 269</span><h2 id="spring-title">Весна</h2><p class="season-poem">Птицы<br><em>встречают весну</em></p><p class="season-copy">Скрипки изображают птичьи голоса, журчание ручья и внезапную грозу.</p><span class="movement">I. ALLEGRO</span></div></article>
+<article class="season" id="summer" data-song="summer" data-title="Лето"><img alt="" loading="lazy" src="assets/season-summer.webp"><div><small>02 / 04</small><span class="season-name">L’ESTATE · RV 315</span><h2 id="summer-title">Лето</h2><p class="season-poem">Гроза<br><em>приближается</em></p><p class="season-copy">Зной, тревожное ожидание, ветер и буря.</p><span class="movement">I. ALLEGRO NON MOLTO</span></div></article>
+<article class="season" id="autumn" data-song="autumn" data-title="Осень"><img alt="" loading="lazy" src="assets/season-autumn.webp"><div><small>03 / 04</small><span class="season-name">L’AUTUNNO · RV 293</span><h2 id="autumn-title">Осень</h2><p class="season-poem">Время<br><em>праздновать</em></p><p class="season-copy">Крестьяне танцуют после сбора урожая. Музыка постепенно сменяет праздничный характер на более спокойный.</p><span class="movement">I. ALLEGRO</span></div></article>
+<article class="season" id="winter" data-song="winter" data-title="Зима"><img alt="" loading="lazy" src="assets/season-winter.webp"><div><small>04 / 04</small><span class="season-name">L’INVERNO · RV 297</span><h2 id="winter-title">Зима</h2><p class="season-poem">Холод<br><em>слышен</em></p><p class="season-copy">Дрожь от мороза, порывы ветра, скользкие шаги по льду.</p><span class="movement">I. ALLEGRO NON MOLTO</span></div></article>
+</section><section id="anna" data-song="winter" data-title="Анна Жиро" class="chapter flip ">
+ <figure aria-hidden="true"><img alt="" loading="lazy" src="assets/dorilla-libretto.webp"><svg class="staff" aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M-20 240 C300 40 680 390 1020 15"/><path d="M-20 250 C300 50 680 376 1020 25"/><path d="M-20 260 C300 60 680 362 1020 35"/><path d="M-20 270 C300 70 680 348 1020 45"/><path d="M-20 280 C300 80 680 334 1020 55"/></svg></figure>
+ <div class="essay"><small>VII / АННА ЖИРО · С 1726 ГОДА</small><h2 id="anna-title">Голос<br><em>Анны Жиро</em></h2><p>Анна Жиро — певица, исполнявшая ведущие партии в операх Вивальди. В 1726 году она выступает в его <em>Dorilla in Tempe</em>; затем их сценическое сотрудничество длится много лет.</p><p>Они часто работали вместе. Это породило слухи об их личных отношениях, но документов, подтверждающих роман, нет.</p><p>Не сохранилось и документально подтверждённых сведений о жене или детях Вивальди. За легендами остаётся подлинная история творческого партнёрства.</p></div>
 </section>
-<section class="episode anna" id="anna" data-episode="anna" aria-labelledby="anna-title">
- <div class="stage">
-  <div class="art anna-art" aria-hidden="true"><div class="anna-halo"></div><img class="anna-figure" src="assets/dorilla-libretto.webp" alt="" loading="lazy"><div class="anna-proscenium"></div><svg class="anna-voice" viewBox="0 0 400 800" preserveAspectRatio="none"><path d="M-40 330Q140 145 250 240T440 140M-40 355Q140 170 250 265T440 165"/></svg></div>
-  <span class="episode-label">VII / АННА ЖИРО · С 1726 ГОДА</span>
-  <div class="copy anna-copy"><h2 id="anna-title">Голос<br><em>Анны Жиро</em></h2><p>Анна Жиро — певица, исполнявшая ведущие партии в операх Вивальди. В 1726 году она выступает в его <em>Dorilla in Tempe</em>; затем их сценическое сотрудничество длится много лет.</p><p>Они часто работали вместе. Это породило слухи об их личных отношениях, но документов, подтверждающих роман, нет.</p><p>Не сохранилось и документально подтверждённых сведений о жене или детях Вивальди. За легендами остаётся подлинная история творческого партнёрства.</p></div>
-  <span class="scene-note">DORILLA IN TEMPE · ЛИБРЕТТО, 1726</span>
- </div>
+<section id="legacy" data-song="gloria" data-title="Оперы и концерты" class="chapter  ">
+ <figure aria-hidden="true"><img alt="" loading="lazy" src="assets/violin-cutout.webp"><img alt="" loading="lazy" src="assets/score.webp"><svg class="staff" aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M-20 240 C300 40 680 390 1020 15"/><path d="M-20 250 C300 50 680 376 1020 25"/><path d="M-20 260 C300 60 680 362 1020 35"/><path d="M-20 270 C300 70 680 348 1020 45"/><path d="M-20 280 C300 80 680 334 1020 55"/></svg></figure>
+ <div class="essay"><small>VIII / ОПЕРЫ И КОНЦЕРТЫ</small><h2 id="legacy-title">За пределами<br><em>четырёх сезонов</em></h2><p>В 1735 году в Венеции ставят его <em>Griselda</em>. Но театр — лишь часть работы: Вивальди пишет для скрипки, виолончели, флейты, гобоя, фагота и самых разных составов.</p><p>Сольные концерты, оперы и духовная музыка, в том числе <em>Gloria</em>, показывают масштаб мастера. В Pietà он мог слышать новые сочинения в исполнении воспитанниц и пробовать смелые сочетания тембров.</p></div>
 </section>
-<section class="episode legacy" id="legacy" data-episode="legacy" aria-labelledby="legacy-title">
- <div class="stage">
-  <div class="art legacy-art" aria-hidden="true"><div class="score-fan"><i></i><i></i><i></i></div><img class="legacy-violin" src="assets/violin-cutout.webp" alt=""><svg class="legacy-string" viewBox="0 0 400 800" preserveAspectRatio="none"><path d="M-40 200C180 40 240 430 450 150M-40 214C180 54 240 444 450 164M-40 228C180 68 240 458 450 178"/></svg></div>
-  <div class="gloria-light art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span>GLORIA</span></div>
-  <span class="episode-label">VIII / ОПЕРЫ И КОНЦЕРТЫ</span>
-  <div class="copy legacy-copy"><h2 id="legacy-title">За пределами<br><em>четырёх сезонов</em></h2><p>В 1735 году в Венеции ставят его <em>Griselda</em>. Но театр — лишь часть работы: Вивальди пишет для скрипки, виолончели, флейты, гобоя, фагота и самых разных составов.</p><p>Сольные концерты, оперы и духовная музыка, в том числе <em>Gloria</em>, показывают масштаб мастера. В Pietà он мог слышать новые сочинения в исполнении воспитанниц и пробовать смелые сочетания тембров.</p></div>
-  
- </div>
+<section id="ferrara" data-song="gloria" data-title="Феррара" class="chapter flip ink">
+ <figure aria-hidden="true"><img alt="" loading="lazy" src="assets/ferrara-stage.svg"><svg class="staff" aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M-20 240 C300 40 680 390 1020 15"/><path d="M-20 250 C300 50 680 376 1020 25"/><path d="M-20 260 C300 60 680 362 1020 35"/><path d="M-20 270 C300 70 680 348 1020 45"/><path d="M-20 280 C300 80 680 334 1020 55"/></svg></figure>
+ <div class="essay"><small>IX / НЕСОСТОЯВШИЕСЯ ПОСТАНОВКИ · 1737–1739</small><h2 id="ferrara-title">Сцена<br><em>пустеет</em></h2><p>В Ферраре три попытки поставить оперы оборачиваются неудачей. В 1737 году возникают споры о репертуаре, условиях и расходах на переписку нот.</p><p>В 1738 году кардинал Руффо запрещает Вивальди лично руководить постановками как священнику. Спектакли приходится доверить другим; в 1739 году плохой приём первой оперы приводит к отмене второй.</p><p>Удержаться в театральном мире становится труднее. После этих неудач Вивальди ищет новую возможность в Вене.</p></div>
 </section>
-<section class="episode ferrara" id="ferrara" data-episode="ferrara" aria-labelledby="ferrara-title">
- <div class="stage">
-  <div class="art ferrara-art" aria-hidden="true"><img class="ferrara-theatre" src="assets/ferrara-stage.svg" alt=""><div class="ferrara-light"></div><div class="ferrara-paper"><img src="assets/score.webp" alt=""></div><span class="ferrara-place">Ferrara</span></div>
-  <span class="episode-label">IX / НЕСОСТОЯВШИЕСЯ ПОСТАНОВКИ · 1737–1739</span>
-  <div class="copy ferrara-copy"><h2 id="ferrara-title">Сцена<br><em>пустеет</em></h2><p>В Ферраре три попытки поставить оперы оборачиваются неудачей. В 1737 году возникают споры о репертуаре, условиях и расходах на переписку нот.</p><p>В 1738 году кардинал Руффо запрещает Вивальди лично руководить постановками как священнику. Спектакли приходится доверить другим; в 1739 году плохой приём первой оперы приводит к отмене второй.</p><p>Удержаться в театральном мире становится труднее. После этих неудач Вивальди ищет новую возможность в Вене.</p></div>
-  
- </div>
+<section id="return" data-song="gloria" data-title="Последние годы" class="chapter  ink">
+ <figure aria-hidden="true"><img alt="" loading="lazy" src="assets/portrait.webp"><svg class="staff" aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M-20 240 C300 40 680 390 1020 15"/><path d="M-20 250 C300 50 680 376 1020 25"/><path d="M-20 260 C300 60 680 362 1020 35"/><path d="M-20 270 C300 70 680 348 1020 45"/><path d="M-20 280 C300 80 680 334 1020 55"/></svg></figure>
+ <div class="essay"><small>X / ПОСЛЕДНИЕ ГОДЫ</small><h2 id="return-title">1741.<br><em>Последние годы</em></h2><p>В 1740 году Вивальди отправился в Вену в надежде на новую работу для театра. Но император Карл VI, с которым композитор прежде встречался, умер; театральная жизнь остановилась.</p><p>В июле 1741 года Вивальди умер. Остались печатные издания и рукописи — многие из них ещё долго не звучали со сцены.</p></div>
 </section>
-<section class="episode return" id="return" data-episode="return" aria-labelledby="return-title">
- <div class="stage">
-  <div class="art archive-art" aria-hidden="true"><div class="archive-light"></div><div class="manuscript-pieces"><i></i><i></i><i></i><i></i><i></i></div><svg class="return-string" viewBox="0 0 400 800" preserveAspectRatio="none"><path d="M-30 230 Q190 430 440 130"/></svg><span class="archive-year">1741</span></div>
-  <span class="episode-label">X / ПОСЛЕДНИЕ ГОДЫ</span>
-  <div class="copy return-copy"><h2 id="return-title">1741.<br><em>Последние годы</em></h2><p>В 1740 году Вивальди отправился в Вену в надежде на новую работу для театра. Но император Карл VI, с которым композитор прежде встречался, умер; театральная жизнь остановилась.</p><p>В июле 1741 года Вивальди умер. Остались печатные издания и рукописи — многие из них ещё долго не звучали со сцены.</p></div>
-  
- </div>
+<section id="rediscovery" data-song="gloria" data-title="Возвращение музыки" class="chapter flip ">
+ <figure aria-hidden="true"><img alt="" loading="lazy" src="assets/score.webp"><svg class="staff" aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M-20 240 C300 40 680 390 1020 15"/><path d="M-20 250 C300 50 680 376 1020 25"/><path d="M-20 260 C300 60 680 362 1020 35"/><path d="M-20 270 C300 70 680 348 1020 45"/><path d="M-20 280 C300 80 680 334 1020 55"/></svg></figure>
+ <div class="essay"><small>XI / ВОЗВРАЩЕНИЕ МУЗЫКИ</small><h2 id="rediscovery-title">1926.<br><em>Находка<br class="wide-break"> в Италии</em></h2><p>В конце 1926 года собрание рукописей из салезианского колледжа в Пьемонте привлекло внимание директора Туринской библиотеки Луиджи Торри и музыковеда Альберто Джентили. Они распознали ценность многочисленных сочинений Вивальди.</p><p>Части собрания поступили в Национальную библиотеку Турина в 1927 и 1930 годах. Изучение рукописей и новые исполнения постепенно вернули слушателям музыку, долго остававшуюся вне концертной жизни.</p></div>
 </section>
-<section class="episode rediscovery" id="rediscovery" data-episode="rediscovery" aria-labelledby="rediscovery-title">
- <div class="stage">
-  <div class="art archive-art" aria-hidden="true"><div class="archive-light"></div><div class="manuscript-pieces"><i></i><i></i><i></i><i></i><i></i></div><svg class="return-string" viewBox="0 0 400 800" preserveAspectRatio="none"><path d="M-30 230 Q190 430 440 130"/></svg><span class="archive-year">1926</span></div>
-  <span class="episode-label">XI / ВОЗВРАЩЕНИЕ МУЗЫКИ</span>
-  <div class="copy return-copy"><h2 id="rediscovery-title">1926.<br><em>Находка<br class="wide-break"> в Италии</em></h2><p>В конце 1926 года собрание рукописей из салезианского колледжа в Пьемонте привлекло внимание директора Туринской библиотеки Луиджи Торри и музыковеда Альберто Джентили. Они распознали ценность многочисленных сочинений Вивальди.</p><p>Части собрания поступили в Национальную библиотеку Турина в 1927 и 1930 годах. Изучение рукописей и новые исполнения постепенно вернули слушателям музыку, долго остававшуюся вне концертной жизни.</p></div>
-  
- </div>
+<section id="epilogue" data-song="gloria" data-title="Наследие" class="chapter  ">
+ <figure aria-hidden="true"><img alt="" loading="lazy" src="assets/portrait.webp"><svg class="staff" aria-hidden="true" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M-20 240 C300 40 680 390 1020 15"/><path d="M-20 250 C300 50 680 376 1020 25"/><path d="M-20 260 C300 60 680 362 1020 35"/><path d="M-20 270 C300 70 680 348 1020 45"/><path d="M-20 280 C300 80 680 334 1020 55"/></svg></figure>
+ <div class="essay"><small>XII / НАСЛЕДИЕ</small><h2 id="epilogue-title"><span>Он оставил музыку.</span><em>И она пережила<br>столетия.</em></h2><p>Он сделал сольный концерт живым диалогом: солист выходит вперёд, оркестр отвечает, темы возвращаются и меняются. Бах изучал и перекладывал эти концерты; их язык повлиял на музыку Европы.</p><p>Сегодня мы слышим не только «Времена года», но и сотни концертов, оперы и духовные сочинения. Найденные в XX веке рукописи открыли музыку, которую прежде почти не знали, и позволили увидеть, как Вивальди работал.</p><p>Антонио Вивальди · 1678–1741</p><a class="restart" href="#prologue">Вернуться к началу →</a></div>
 </section>
-<footer class="episode epilogue" id="epilogue" data-episode="epilogue" aria-labelledby="epilogue-title">
- <div class="stage">
-  <div class="art epilogue-art" aria-hidden="true"><div class="portrait-medallion"><img src="assets/portrait.webp" alt=""></div><svg class="last-string" viewBox="0 0 400 800" preserveAspectRatio="none"><path d="M-30 350Q200 80 430 350"/></svg></div>
-  <span class="episode-label">XII / НАСЛЕДИЕ</span>
-  <div class="copy epilogue-copy"><h2 id="epilogue-title"><span>Он оставил музыку.</span><em>И она пережила<br>столетия.</em></h2><p>Он сделал сольный концерт живым диалогом: солист выходит вперёд, оркестр отвечает, темы возвращаются и меняются. Бах изучал и перекладывал эти концерты; их язык повлиял на музыку Европы.</p><p>Сегодня мы слышим не только «Времена года», но и сотни концертов, оперы и духовные сочинения. Найденные в XX веке рукописи открыли музыку, которую прежде почти не знали, и позволили увидеть, как Вивальди работал.</p><p>Антонио Вивальди · 1678–1741</p><a class="restart" href="#prologue">Вернуться к началу →</a></div>
-  <div class="credits"><span>ANTONIO VIVALDI · 1678–1741</span><a href="sources.html">Источники и лицензии →</a></div>
- </div>
-</footer>
 </main>
-<nav class="history" aria-label="Временная шкала жизни Вивальди">
- <svg class="history-string" viewBox="0 0 1000 85" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="history-progress-clip" clipPathUnits="userSpaceOnUse"><rect class="history-fill-clip" x="0" y="0" width="0" height="85"/></clipPath></defs><path d="M0 35C100 35 150 8 270 18S420 48 500 30S640 4 740 16S890 47 1000 28"/><path class="history-drawn" clip-path="url(#history-progress-clip)" d="M0 35C100 35 150 8 270 18S420 48 500 30S640 4 740 16S890 47 1000 28"/><g class="history-marker"><circle r="8" fill="#efb48d" opacity=".2"/><circle r="4" fill="#f2c79f" stroke="#e98560" stroke-width="1.5" vector-effect="non-scaling-stroke"/></g></svg>
- <span class="history-chapter">Пролог</span>
- <button type="button" data-target="prologue" data-phase="0" style="--x:6%" aria-describedby="date-1678"><span>1678</span><small id="date-1678">Рождение в Венеции</small></button>
- <button type="button" data-target="venice" data-phase="0" style="--x:27%" aria-describedby="date-1703"><span>1703</span><small id="date-1703">Священный сан и работа в Pietà</small></button>
- <button type="button" data-target="career" data-phase="0" style="--x:39%" aria-describedby="date-1711"><span>1711</span><small id="date-1711">L’estro armonico · европейское признание</small></button>
- <button type="button" data-target="opera" data-phase="0" style="--x:46%" aria-describedby="date-1713"><span>1713</span><small id="date-1713">Ottone in villa · дебют в опере</small></button>
- <button type="button" data-target="seasons" data-phase="0" style="--x:55%" aria-describedby="date-1725"><span>1725</span><small id="date-1725">Публикация Op. 8 с «Временами года»</small></button>
- <button type="button" data-target="return" data-phase="0" style="--x:76%" aria-describedby="date-1741"><span>1741</span><small id="date-1741">Смерть в Вене</small></button>
- <button type="button" data-target="rediscovery" data-phase="0" style="--x:94%" aria-describedby="date-1926"><span>1926</span><small id="date-1926">Находка рукописей · возвращение музыки</small></button>
-</nav>
-<div class="mobile-history" aria-label="Историческая навигация"><button class="mobile-history-toggle" type="button" aria-expanded="false" aria-controls="mobile-history-panel"><span class="mobile-history-date">1678</span><span class="mobile-history-title">Пролог</span><span class="mobile-history-arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 6 4.5 4 4.5-4"/></svg></span><span class="mobile-history-progress" aria-hidden="true"><i></i></span></button><div class="mobile-history-panel" id="mobile-history-panel" hidden><p>Выбрать событие</p><div class="mobile-history-list"></div></div></div>
-<div class="chapter-indicator" aria-label="Текущая глава"><span>01 / 13</span><b>Пролог</b></div>
-<audio id="track-a" preload="auto" src="media/follia.mp3" playsinline></audio><audio id="track-b" preload="none" playsinline></audio><div class="status" role="status" aria-live="polite"></div>
-<noscript><p class="no-js">Музыка и превращения включаются с JavaScript. История доступна ниже.</p></noscript>
+<footer><a href="#prologue">Вернуться к началу ↑</a><a href="sources.html">Источники и лицензии ↗</a></footer>
+<audio loop preload="none"></audio><output role="status"></output>
 </body></html>
