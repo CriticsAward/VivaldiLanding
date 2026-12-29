@@ -1,0 +1,134 @@
+:root{--paper:#f5ecd9;--ink:#221d19;--red:#c4341c;--bar:64px;scroll-padding-top:var(--bar);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body,h1,h2,p,figure{margin:0}
+body{background:var(--paper);color:var(--ink);font:clamp(17px,1.35vw,22px)/1.53 Georgia,'Times New Roman',serif}
+a,button{color:inherit;text-decoration:none}
+button{border:none;background:none;cursor:pointer;padding:12px 0}
+a:hover,button:hover,#sound[aria-pressed=true]{color:var(--red)}
+header,footer,button,small,.folio,.begin,.movement,.season-name,output{font:600 12px/1.45 Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase}
+header,footer{display:flex;align-items:center;padding:0 5vw;gap:4vw}
+header{height:var(--bar);background:var(--paper);position:sticky;top:0;z-index:10;border-bottom:1px solid #221d1944}
+.mark{font:italic 38px/1 Georgia;letter-spacing:-.24em;margin-right:8px}
+.mark i{color:var(--red)}
+#current{flex:1}
+#progress{height:3px;position:absolute;bottom:-1px;left:0;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+#sound b{font-size:18px}
+dialog{background:var(--paper);color:inherit;border:0;width:min(760px,94vw);padding:24px 4vw;max-height:88svh}
+dialog::backdrop{background:#180d0acc}
+form{text-align:right}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:0 3vw}
+nav a{border-top:1px solid #221d1944;padding:12px 0;font-size:20px}
+nav small{display:block;color:var(--red)}
+#prologue{min-height:max(580px,calc(100svh - var(--bar)));isolation:isolate;position:relative;display:grid;align-items:center;overflow:hidden;padding:7rem 6vw}
+.plate{position:absolute;right:5%;top:6%;width:44%;height:88%;background:#df4023;border-radius:50% 50% 0 0/38% 38% 0 0;overflow:hidden;z-index:-2}
+.plate img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;filter:grayscale(1) contrast(1.48) brightness(1.2);mix-blend-mode:multiply}
+.title{width:max-content}
+.title small{color:var(--red)}
+h1{font:italic 20vw/.95 'Times New Roman',serif;letter-spacing:-.095em;margin:4vw 0 3vw -1.6vw}
+h1 span{display:block;font:normal 4vw/1 Georgia,serif;letter-spacing:-.045em;margin-left:2vw}
+.title p{font-size:clamp(17px,1.7vw,32px)}
+.staff{position:absolute;inset:auto 0 0;width:100%;height:36%;pointer-events:none;fill:none;stroke:var(--red);stroke-width:1;z-index:-1}
+#prologue .staff{bottom:6%;height:30%;mask-image:linear-gradient(90deg,transparent 33%,black 55%);stroke:#fff1ce;mix-blend-mode:difference}
+.begin,.folio{position:absolute;bottom:2.6%;left:6%}
+.folio{left:auto;right:5%}
+.intro,.overture{padding:13vw 9vw;background:var(--red);color:var(--paper);font-size:clamp(36px,6.3vw,120px);line-height:1.04;letter-spacing:-.045em}
+.intro p,.overture p{font-size:clamp(19px,2vw,35px);margin-top:2rem;line-height:1.4;letter-spacing:0}
+.chapter{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:calc(100svh - var(--bar));border-bottom:1px solid #88745544}
+.essay{padding:9vh 5vw}
+.essay small{color:var(--accent,var(--red))}
+.essay p+p{margin-top:1em}
+h2{font-weight:400;font-size:clamp(36px,5.3vw,105px);letter-spacing:-.055em;line-height:.98;margin:.45em 0}
+h2 em{color:var(--accent,var(--red))}
+.ink{background:var(--ink);color:var(--paper);--accent:#ff9574}
+figure{height:calc(100svh - var(--bar));position:sticky;top:var(--bar);align-self:start;display:grid;place-items:center;isolation:isolate;overflow:hidden}
+.flip figure{order:2}
+figure img{position:absolute;width:100%;height:100%;object-fit:cover;filter:sepia(.4);z-index:-2}
+figure .staff{z-index:1;stroke:var(--accent,var(--red));bottom:12%}
+#origins figure,#legacy figure{background:var(--red)}
+#origins img,#concert img,#legacy img:first-child{width:68%;height:84%;object-fit:contain;filter:drop-shadow(12px 20px 20px #0005);transform:rotate(-25deg)}
+#origins .staff,#legacy .staff{stroke:var(--paper)}
+#venice img{height:50%;top:0}
+#venice img+img{top:50%}
+.pieta{margin-top:4rem}
+#concert figure{background:#d7b98a}
+#concert img{height:64%;width:28%;transform:rotate(0);left:36%}
+#concert img:nth-child(2){left:16%;rotate:-13deg}
+#concert img:nth-child(3){left:56%;rotate:13deg}
+#concert img:nth-child(4){left:-4%;rotate:-26deg}
+#concert img:nth-child(5){left:76%;rotate:26deg}
+#concert img:first-child{z-index:0;height:80%}
+#career img,#rediscovery img{width:79%;height:80%;object-fit:contain;rotate:-6deg}
+#career figure,#rediscovery figure{background:#ddceb1}
+#opera img,#anna img{width:68%;height:75%;object-fit:contain;rotate:4deg}
+#opera figure{background:#661a13}
+#anna figure{background:#d19a73}
+#legacy img+img{z-index:-3;opacity:.38}
+#return img{filter:grayscale(1) brightness(.6)}
+#return .staff{mask-image:linear-gradient(90deg,black 43%,transparent 44% 64%,black 65%)}
+#epilogue img{border-radius:50%;width:75%;height:82%}
+#epilogue h2 span{display:block}
+#epilogue h2{font-size:clamp(34px,4.4vw,85px)}
+.restart{display:none}
+.overture{background:#1b2926;text-align:center;padding:10vw 5vw}
+.overture h2{font-size:11vw;margin:.2em 0}
+.overture em{color:#c3d898}
+.seasons{display:flex;justify-content:center;flex-wrap:wrap;gap:4vw;font:italic clamp(18px,2.4vw,44px) Georgia;letter-spacing:0;margin-top:3rem}
+.seasons a:hover{color:#c3d898}
+.season{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:calc(100svh - var(--bar));padding:10vh 7vw;color:white;background:#20251c}
+.season img,.season:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.season:before{content:'';background:linear-gradient(90deg,#090e0ded,transparent 92%);z-index:-1}
+.season small{margin-right:2em}
+.season h2{font-size:clamp(78px,14vw,270px);font-style:italic;margin:.12em 0}
+.season-poem{font-size:clamp(30px,3vw,55px);line-height:1.05}
+.season-copy{max-width:26em;margin:1.2em 0}
+footer{justify-content:space-between;padding-block:38px;border-top:1px solid}
+output:not(:empty){position:fixed;top:var(--bar);background:var(--ink);color:white;padding:12px;z-index:12}
+@media(max-width:760px){
+ :root{--bar:56px}
+ #current,.folio{display:none}
+ .mark{margin-right:auto}
+ header button{font-size:10px}
+ nav,.chapter{display:block}
+ nav a{display:block}
+ #prologue{align-items:end;min-height:max(635px,calc(100svh - var(--bar)));padding:0 6vw 84px}
+ .plate{width:78%;right:11%;height:55%;top:3%;mask-image:linear-gradient(black 74%,transparent)}
+ h1{font-size:35vw;margin:14px 0}
+ h1 span{font-size:8vw}
+ .title small{background:var(--paper);padding:5px}
+ .title p{font-size:16px}
+ .begin{bottom:32px}
+ .intro,.overture{padding:20vw 7vw}
+ .chapter figure{position:relative;top:0;height:76vw}
+ .essay{padding:46px 7vw 70px}
+ .essay h2{font-size:10vw}
+ .season:before{background:linear-gradient(0deg,#090e0df5,transparent 125%)}
+ .season{align-items:end;padding-block:14vh 7vh}
+ .season small,.season-name{font-size:10px}
+ footer a{font-size:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .title{animation:rise .85s ease-out}
+ .plate img{animation:zoom 1.5s ease-out}
+ .seen .staff path{stroke-dasharray:1400;animation:draw 2s ease-out}
+ .season.seen img{animation:zoom 10s ease-out}
+ .seen .essay{animation:rise .7s ease-out}
+ @keyframes zoom{from{scale:1.12}}
+ @keyframes rise{from{opacity:0;translate:0 26px}}
+ @keyframes draw{from{stroke-dashoffset:1400}}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+@media(prefers-reduced-motion:no-preference){
+ #concert img:not(:first-child){transition:translate 1.25s cubic-bezier(.16,.76,.26,1),rotate 1.25s}
+ #concert:not(.seen) img:nth-child(2){translate:70% 0;rotate:0deg}
+ #concert:not(.seen) img:nth-child(3){translate:-70% 0;rotate:0deg}
+ #concert:not(.seen) img:nth-child(4){translate:140% 0;rotate:0deg}
+ #concert:not(.seen) img:nth-child(5){translate:-140% 0;rotate:0deg}
+ #opera figure:before,#opera figure:after{content:'';position:absolute;inset:0 50% 0 0;background:repeating-linear-gradient(90deg,#43100e,#8c2019 9%,#300e0d 16%);transition:translate 1.6s ease-in-out;z-index:2}
+ #opera figure:after{inset:0 0 0 50%}
+ #opera.seen figure:before{translate:-94% 0}
+ #opera.seen figure:after{translate:94% 0}
+ #rediscovery.seen img{animation:unfold 1.4s ease-out both}
+ @keyframes unfold{from{transform:perspective(900px) rotateY(-70deg);opacity:0}}
+}
+#rediscovery figure{background:#332821}
+#rediscovery img{rotate:7deg;filter:sepia(.4) drop-shadow(0 20px 30px #0007)}
