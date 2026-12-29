@@ -1,5 +1,7 @@
 import {resolveVisibleScene,createHistory,resolveMusicTrack} from './story.mjs?v=18';
+import {createThread} from './thread.mjs';
 (()=>{
+const thread=createThread();
 'use strict';
 const root=document.documentElement;root.classList.add('enhanced');
 const episodes=[...document.querySelectorAll('[data-episode]')],year=document.querySelector('.seasons'),yearStage=year.querySelector('.stage'),panels=[...document.querySelectorAll('.season-panel')],sound=document.querySelector('.sound'),status=document.querySelector('.status'),hint=document.querySelector('.sound-hint'),canvas=document.querySelector('.weather'),ctx=canvas.getContext('2d'),media=[document.querySelector('#track-a'),document.querySelector('#track-b')];
@@ -14,7 +16,7 @@ function scheduleMeasure(){if(!measureRAF)measureRAF=requestAnimationFrame(measu
 
 function schedule(){if(!raf)raf=requestAnimationFrame(render)}
 function render(){
- raf=0;const y=scrollY,vh=innerHeight;view=resolveVisibleScene(geometry,y,vh,view?.scene.id,innerWidth>=1024?112:44);const max=root.scrollHeight-vh;document.querySelector('.journey i').style.height=`${clamp(y/max)*100}%`;
+ raf=0;const y=scrollY,vh=innerHeight;view=resolveVisibleScene(geometry,y,vh,view?.scene.id,innerWidth>=701?58:44);const max=root.scrollHeight-vh;document.querySelector('.journey i').style.height=`${clamp(y/max)*100}%`;
  geometry.forEach(({node,top,height,stageHeight})=>{
   if(y+vh<top||y>top+height)return;
   const travel=node.classList.contains('prologue')&&innerWidth<=700?height:Math.max(1,height-stageHeight);
@@ -37,7 +39,7 @@ function render(){
  // Music follows explicit episode boundaries; visual scene selection remains independent.
  const desired=resolveMusicTrack(geometry,y,index);
  if(desired!==currentTrack){currentTrack=desired;if(enabled&&!document.hidden)play(desired)}
- history.update(view,y);seekStoryMotion(y,vh);
+ history.update(view,y);thread(geometry,y,vh,reduce.matches);seekStoryMotion(y,vh);
  if(location.search.includes('qa=1')){root.dataset.musicTrack=String(currentTrack);root.dataset.storyScene=view.scene.id;root.dataset.storyScroll=String(y);root.dataset.storyEvent=view.event.id}
 
 }
