@@ -1,0 +1,93 @@
+/* Vivaldi II · the page edge is the string's bridge */
+:root{--bridge:calc(58px + env(safe-area-inset-bottom));--vermilion:#ff533b}
+.life-thread{position:fixed;inset:5% -1% auto auto;width:55%;height:86%;pointer-events:none;z-index:6;overflow:hidden;color:var(--vermilion);mask-image:linear-gradient(90deg,transparent,#000 17%,#000 97%,transparent)}
+.life-thread path{stroke:currentColor;fill:none;stroke-width:1.55;vector-effect:non-scaling-stroke}
+.life-thread circle{fill:#fff1cf;stroke:currentColor;stroke-width:3}
+.life-thread:is([data-chapter=seasons],[data-chapter=epilogue]){opacity:.55}
+.hero-string,.hero-slit,.hero-halo,.sound-hint,.family-script,.lesson-strings,.lesson-place{display:none}
+.prologue .hero-art{background:radial-gradient(ellipse at 74% 44%,#6e3526,transparent 55%),#100e10}
+.prologue .hero-portrait{clip-path:none;right:0;top:0;width:58%;height:100%;max-width:none;object-fit:cover;object-position:50% 27%;mask-image:linear-gradient(90deg,transparent,#000 32%);filter:sepia(.4) contrast(1.2) brightness(.88);transform:scale(calc(1 + .09 * var(--p)))}
+.prologue h1{top:29%;left:7%;transform:none}
+.prologue h1 em{font-size:min(23vw,32svh);letter-spacing:-.085em}
+.prologue h1 span{margin-left:1%;font-size:clamp(12px,1.3vw,20px)}
+.prologue .hero-eyebrow{left:7.5%;top:14%;font-size:10px;letter-spacing:.18em;color:#e6c6a9}
+.hero-eyebrow span+span{display:none}
+.prologue .hero-foot{left:7.5%;bottom:var(--bridge);top:65%;display:block}
+.prologue .dates{font-size:clamp(22px,2.1vw,36px)}
+.hero-foot>div{margin-top:2vh}
+.hero-foot>div p+p{margin-top:3px}
+.prologue .scroll-cue{bottom:calc(var(--bridge) + 22px);right:6%}
+.hero-foot>div,.scroll-cue{z-index:7}
+.stage .living-score{mask-image:linear-gradient(90deg,transparent 6%,black 37%)}
+.stage .season-progress{bottom:calc(var(--bridge) + 15px)}
+.episode .scene-note{bottom:calc(var(--bridge) + 19px)}
+.episode .origins-copy{top:21%}
+.episode .origins-copy p{line-height:1.55}
+@media(min-width:701px){
+ .history{inset:auto 0 0;width:100%;height:var(--bridge);border:0;border-radius:0;padding:0;box-shadow:none;background:#100e10eb}
+ .history-string{height:12px}
+ .history .history-drawn{stroke:var(--vermilion)}
+ .history button{top:7px;min-width:44px;height:44px;font-size:11px;padding:0}
+ .history button:before{top:-3px;height:6px;transform:none}
+ .history button[aria-current=step]:before{height:7px;width:7px;border-radius:50%;transform:translateX(-50%)}
+ .history button[aria-current=step] span{font-size:14px;color:#ff876c}
+ .history-chapter{display:none}
+ .history button small{bottom:calc(100% + 6px)}
+ .history button:focus-visible{outline:2px solid #ff876c}
+}
+@media(max-width:700px){
+ .life-thread{width:91%;height:34%;top:7%;right:0}
+ .prologue .hero-portrait{width:100%;height:65%;object-position:center 25%;mask-image:linear-gradient(black 42%,transparent)}
+ .prologue h1{top:38%;left:6%}
+ .prologue h1 em{font-size:min(32vw,19svh)}
+ .prologue .hero-foot{top:63%;left:7%;right:6%}
+ .prologue .hero-eyebrow,.prologue .scroll-cue{display:none}
+ .prologue .hero-foot>div p{font-size:13px;line-height:1.48}
+ .episode .origins-copy{top:39%}
+ .stage .living-score{mask-image:none}
+ .mobile-history{bottom:max(8px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+ .life-thread{display:none}
+ .prologue .hero-portrait{transform:none}
+}
+@media(min-width:701px){
+ .seasons .stage .living-score{left:48%;top:19%;width:58%;height:52%;mask-image:linear-gradient(90deg,transparent,#000 24%)}
+ .seasons .stage .cycle-intro{top:14%;width:42%;max-width:535px;line-height:1.45}
+ .seasons .stage .season-panel{top:28%}
+ .seasons .stage .nature-ornaments{mask-image:linear-gradient(90deg,transparent 45%,black 68%)}
+ .prologue .hero-portrait{mask-image:linear-gradient(90deg,transparent,#0009 30%,black 56%)}
+ .prologue h1 em{font-size:min(21vw,29svh)}
+ .prologue .hero-foot>div{max-width:37vw}
+ .prologue .scroll-cue{color:#fff3dc;text-shadow:0 1px 5px #000}
+}
+@media(min-width:701px) and (max-width:1023px){
+ .origins .lesson-instruments{left:61%;right:0;height:41%;top:26%}
+ .prologue .hero-foot{top:58%}
+ .seasons .stage .cycle-intro{font-size:12px}
+}
+@media(max-width:700px){
+ .seasons .cycle-intro{background:linear-gradient(90deg,#121610b3,transparent);text-shadow:0 1px 4px #000}
+ .rediscovery .stage .return-copy{top:40%}
+ .episode.epilogue .stage .epilogue-copy{padding-top:35svh}
+ .episode .origins-copy{top:37%}
+ .prologue .hero-portrait{mask-image:linear-gradient(black 32%,transparent 93%)}
+}
+@media(max-width:360px){
+ .rediscovery .stage .return-copy{top:36%}
+ .rediscovery .manuscript-pieces{height:20%;top:12%}
+ .episode .origins-copy p{line-height:1.43}
+}
+@media(prefers-reduced-motion:no-preference){
+ .prologue h1 em{animation:signature 1.25s cubic-bezier(.15,.65,.25,1) both}
+ .hero-foot>div{animation:entrance .85s .65s ease-out both}
+ .life-thread circle{animation:pulse 2s ease-in-out infinite}
+ @keyframes pulse{50%{stroke-width:6}}
+ @keyframes signature{from{clip-path:inset(-50% 110% -50% -30%)}to{clip-path:inset(-50% -30% -50% -30%)}}
+ @keyframes entrance{from{opacity:0;translate:0 10px}to{opacity:1;translate:0}}
+}
+@media(max-width:700px){
+ .origins .lesson-instruments{top:11%;height:23%}
+ .seasons .stage .cycle-intro{top:15%;width:72%;color:#fff3dc}
+ .life-thread[data-chapter=seasons]{top:22%;height:12%}
+}
